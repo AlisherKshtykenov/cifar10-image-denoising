@@ -45,7 +45,7 @@ Test set, σ = 0.1, 10 000 images. The standard error of mean PSNR is about 0.01
 - **U-Net beats DnCNN on 93 % of test images** (paired ΔPSNR 0.34 dB, 95 % CI [0.336, 0.348]) and trains 3.7× faster, because pooling gives it global context cheaply.
 - **Dense autoencoders and VAEs are poor at restoration.** The dense AE stays 4.3 dB below PCA even with the same 512-d code, so the problem is optimisation of a fully connected net, not capacity. With β = 1, the VAE's KL term causes posterior collapse, and its output is worse than the noisy input.
 - **Residual learning did not help DnCNN here** (−0.36 dB vs direct output, unlike the original paper). With 20 epochs and one seed, this is reported as a non-replication, not a conclusion.
-- **Non-blind models are tied to their training noise level.** At σ = 0.02 U-Net *degrades* the image (29.7 dB vs 34.1 dB input). A **blind DnCNN** trained on σ ~ U[0, 0.3] wins at every level, including σ = 0.1 itself.
+- **Non-blind models are tied to their training noise level.** At σ = 0.02 U-Net *degrades* the image (29.7 dB vs 34.1 dB input). A **blind DnCNN** trained on σ ~ U[0, 0.3] wins at every other tested level; at σ = 0.1 itself U-Net stays ahead (28.39 vs 28.21 dB).
 
 <p align="center">
   <img src="results/figures/10_robustness.png" width="47%" alt="PSNR vs noise level">
