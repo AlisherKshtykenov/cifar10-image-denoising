@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+# heavy artifacts are rebuilt by the code
+weights/
+*.pt
+*.npz
+*.parquet
+data/*
+!data/info/
+# results: only figures and tables are kept
+results/*
+!results/figures/
+!results/tables/
